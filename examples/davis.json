@@ -1,0 +1,8 @@
+{
+  "bitrate": 125000,
+  "frames": [
+    {"name":"A", "can_id":1, "dlc":7, "period_us":2500, "deadline_us":2500},
+    {"name":"B", "can_id":2, "dlc":7, "period_us":3500, "deadline_us":3250},
+    {"name":"C", "can_id":3, "dlc":7, "period_us":3500, "deadline_us":3250}
+  ]
+}
