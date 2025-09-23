@@ -48,18 +48,24 @@ class ResponseTests(TestCase):
         self.assertEqual(bound(g, (), 0, limit=1).status, "UNKNOWN")
 
     def test_invalid_inputs(self):
-        row = dict(name="Test", can_id="0x1", dlc=1, period_us=500, deadline_us=400)
+        row = {
+            "name": "Test",
+            "can_id": "0x1",
+            "dlc": 1,
+            "period_us": 500,
+            "deadline_us": 400,
+        }
         for override in (
-            dict(can_id=2048),
-            dict(dlc=9),
-            dict(dlc=True),
-            dict(period_us=0),
-            dict(deadline_us=-1),
-            dict(jitter_us=500),
-            dict(period_us=1.5),
+            {"can_id": 2048},
+            {"dlc": 9},
+            {"dlc": True},
+            {"period_us": 0},
+            {"deadline_us": -1},
+            {"jitter_us": 500},
+            {"period_us": 1.5},
         ):
             with self.subTest(override=override), self.assertRaises(ValueError):
                 parse_bus(500000, [row | override])
-        for override in (dict(name="Other"), dict(can_id=2)):
+        for override in ({"name": "Other"}, {"can_id": 2}):
             with self.assertRaises(ValueError):
                 parse_bus(500000, [row, row | override])

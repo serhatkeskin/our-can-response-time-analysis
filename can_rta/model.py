@@ -1,10 +1,10 @@
 """Classical CAN data frames. One second is bitrate * BIT ticks."""
 
+import json
+import re
 from dataclasses import dataclass
 from fractions import Fraction
-import json
 from pathlib import Path
-import re
 
 BIT = 1_000_000
 

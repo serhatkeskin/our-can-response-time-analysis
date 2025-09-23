@@ -1,0 +1,12 @@
+{
+  "bitrate": 500000,
+  "frames": [
+    {"name":"WheelSpeed",   "can_id":"0x080", "dlc":8, "period_us":2000,  "deadline_us":1200,  "jitter_us":60},
+    {"name":"YawRate",      "can_id":"0x110", "dlc":6, "period_us":2500,  "deadline_us":1250,  "jitter_us":80},
+    {"name":"Steering",     "can_id":"0x180", "dlc":8, "period_us":2000,  "deadline_us":1500,  "jitter_us":45},
+    {"name":"Inverter",     "can_id":"0x220", "dlc":8, "period_us":5000,  "deadline_us":3000,  "jitter_us":110},
+    {"name":"TorqueLimit",  "can_id":"0x310", "dlc":4, "period_us":2000,  "deadline_us":850,   "jitter_us":100},
+    {"name":"ThermalState", "can_id":"0x510", "dlc":8, "period_us":10000, "deadline_us":5000,  "jitter_us":150},
+    {"name":"DiagStatus",   "can_id":"0x710", "dlc":8, "period_us":20000, "deadline_us":15000, "jitter_us":300}
+  ]
+}
