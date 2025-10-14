@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "our-can-response-time-analysis"
+version = "1.0.0"
+description = "Worst-case CAN latency, ID assignment and jittered event simulation"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[project.scripts]
+can-rta = "can_rta.cli:main"
+
+[tool.setuptools]
+packages = ["can_rta"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

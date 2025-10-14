@@ -1,3 +1,4 @@
+from dataclasses import replace
 from itertools import permutations
 from random import Random
 from unittest import TestCase
@@ -71,21 +72,12 @@ class ArbitrationTests(TestCase):
                 )
                 for i in range(4)
             )
-            possible = any(
-                all(
-                    b.status == "PASS"
-                    for b in analyze(
-                        Bus(
-                            1000000,
-                            tuple(
-                                Frame(f.name, i, f.dlc, f.period, f.deadline, f.jitter)
-                                for i, f in enumerate(order)
-                            ),
-                        )
-                    )
-                )
-                for order in permutations(frames)
-            )
+
+            def passes(order):
+                assigned = tuple(replace(f, can_id=i) for i, f in enumerate(order))
+                return all(b.status == "PASS" for b in analyze(Bus(1000000, assigned)))
+
+            possible = any(passes(order) for order in permutations(frames))
             self.assertEqual(suggest(Bus(1000000, frames)) is not None, possible)
 
     def test_generated_jittered_traffic_stays_within_bounds(self):
