@@ -1,0 +1,54 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1160" height="420" viewBox="0 0 1160 420" role="img" aria-labelledby="title description">
+  <title id="title">TorqueLimit arbitration under two ID assignments</title>
+  <desc id="description">All seven sources have nominal release zero. The first five transmissions are shown. Moving TorqueLimit ahead of YawRate and Inverter brings its completion from 1275 to 775 microseconds.</desc>
+  <style>
+    text {font: 16px Helvetica,Arial,sans-serif; fill:#e9f1fb}
+    .title {font-size:28px; font-weight:bold}
+    .meta {font: 15px Menlo,monospace; fill:#adc1da}
+    .label {font-weight:bold; text-anchor:middle}
+    .focus {fill:#0b1c2a; font-weight:bold; text-anchor:middle}
+    .late {fill:#ff9677}
+    .early {fill:#53e2c2}
+    .grid {stroke:#30475e;stroke-width:1}
+  </style>
+  <rect width="1160" height="420" rx="14" fill="#101e30"/>
+  <text x="38" y="51" class="title">TorqueLimit  /  First arbitration sequence</text>
+  <text x="1120" y="49" text-anchor="end" class="meta">500 kbit/s   ·   55.15% load</text>
+  <text x="38" y="84" class="meta">Aligned nominal releases at 0 µs   /   Maximum initial jitter   /   First five transmissions</text>
+  <path class="grid" d="M166 135V342 M346 135V342 M526 135V342 M706 135V342 M886 135V342 M1066 135V342"/>
+  <g text-anchor="middle">
+    <text class="meta" x="166" y="368">0</text>
+    <text class="meta" x="346" y="368">250</text>
+    <text class="meta" x="526" y="368">500</text>
+    <text class="meta" x="706" y="368">750</text>
+    <text class="meta" x="886" y="368">1000</text>
+    <text class="meta" x="1066" y="368">1250 µs</text>
+  </g>
+  <g id="prefix">
+    <rect x="198" y="151" width="194" height="54" rx="4" fill="#324d69"/>
+    <text x="295" y="184" class="label">Steering</text>
+    <rect x="393" y="151" width="193" height="54" rx="4" fill="#426287"/>
+    <text x="490" y="184" class="label">WheelSpeed</text>
+  </g>
+  <use xlink:href="#prefix" y="116"/>
+  <text x="38" y="173">Current</text>
+  <text x="38" y="196" class="meta">0x310</text>
+  <text x="38" y="289">Proposed</text>
+  <text x="38" y="312" class="meta">0x110</text>
+  <rect x="587" y="151" width="165" height="54" rx="4" fill="#324d69"/>
+  <text x="670" y="184" class="label">YawRate</text>
+  <rect x="753" y="151" width="193" height="54" rx="4" fill="#426287"/>
+  <text x="850" y="184" class="label">Inverter</text>
+  <rect x="947" y="151" width="137" height="54" rx="4" fill="#ff9677"/>
+  <text x="1015" y="184" class="focus">TorqueLimit</text>
+  <text x="1084" y="230" class="late" text-anchor="end">1275 µs  ·  425 µs late</text>
+  <rect x="587" y="267" width="136" height="54" rx="4" fill="#53e2c2"/>
+  <text x="655" y="300" class="focus">TorqueLimit</text>
+  <text x="724" y="254" class="early" text-anchor="end">775 µs  ·  75 µs early</text>
+  <rect x="724" y="267" width="165" height="54" rx="4" fill="#324d69"/>
+  <text x="807" y="300" class="label">YawRate</text>
+  <rect x="890" y="267" width="194" height="54" rx="4" fill="#426287"/>
+  <text x="987" y="300" class="label">Inverter</text>
+  <path stroke="#ffda87" stroke-width="2" stroke-dasharray="6 4" d="M778 137V267 M778 321V342"/>
+  <text x="778" y="129" text-anchor="middle" style="fill:#ffda87">850 µs deadline</text>
+</svg>

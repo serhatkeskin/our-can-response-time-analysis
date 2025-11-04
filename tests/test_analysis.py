@@ -69,3 +69,26 @@ class ResponseTests(TestCase):
         for override in ({"name": "Other"}, {"can_id": 2}):
             with self.assertRaises(ValueError):
                 parse_bus(500000, [row, row | override])
+
+    def test_exact_saturation_and_one_tick_overload(self):
+        exact = Frame("Full", 1, 0, 55 * BIT, 55 * BIT)
+        self.assertEqual(bound(exact, (), 0).status, "PASS")
+        above = Frame("Over", 1, 0, 55 * BIT - 1, 55 * BIT)
+        self.assertEqual(bound(above, (), 0).reason, "priority level overloaded")
+
+    def test_fractional_microseconds_do_not_round_into_a_pass(self):
+        bus = parse_bus(
+            333333,
+            [
+                {
+                    "name": "Event",
+                    "can_id": 0,
+                    "dlc": 8,
+                    "period_us": 500,
+                    "deadline_us": 405,
+                }
+            ],
+        )
+        (result,) = analyze(bus)
+        self.assertEqual(result.status, "MISS")
+        self.assertEqual(result.response - result.frame.deadline, 135)

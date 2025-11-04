@@ -101,3 +101,11 @@ class ArbitrationTests(TestCase):
                 self.assertLessEqual(
                     samples[b.frame.name].peak.response, b.response, (case, b)
                 )
+
+    def test_chassis_timeline(self):
+        bus = load_bus(EXAMPLES / "chassis.json")
+        for matrix, expected in ((bus, (1085, 1275)), (suggest(bus), (585, 775))):
+            tx = next(t for t in simulate(matrix, 1) if t.frame.name == "TorqueLimit")
+            self.assertEqual(
+                (tx.start, tx.finish), tuple(t * matrix.bitrate for t in expected)
+            )
